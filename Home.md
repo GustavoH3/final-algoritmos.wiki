@@ -1,79 +1,92 @@
-Trabalho final AEP II
-Criar um sistema para gestão de transporte de carga, envolvendo o controle de clientes, motoristas, produtos e viagens. O sistema deverá permitir o cadastro e a gestão desses elementos, incluindo informações sobre carga transportada e a relação entre clientes e motoristas. A organização em classes e a hierarquia de herança devem ser planejadas pelos alunos, que devem aplicar os conceitos de encapsulamento, herança, polimorfismo e abstração.
+# Trabalho Final AEP II
 
+## Descrição do Projeto
+Criar um sistema para gestão de transporte de carga, envolvendo o controle de clientes, motoristas, produtos e viagens. O sistema deverá permitir o cadastro e a gestão desses elementos, incluindo informações sobre carga transportada e a relação entre clientes e motoristas. A organização em classes e a hierarquia de herança devem ser planejadas pelos alunos, que devem aplicar os conceitos de **encapsulamento**, **herança**, **polimorfismo** e **abstração**.
 
+---
+
+## Estrutura Inicial
 Ao iniciar, o sistema deve apresentar os seguintes menus:
 
-Gerenciar Cliente
-Gerenciar Motorista
-Gerenciar Produto
-Gerenciar Viagens
+1. **Gerenciar Cliente**
+2. **Gerenciar Motorista**
+3. **Gerenciar Produto**
+4. **Gerenciar Viagens**
 
-Dentro de cada menu Gerenciar Cliente/Motorista/Produto deve apresentar o seguinte submenu:
+---
 
-Listar Entidades
-Cadastrar Entidade
-Editar Entidade
-Remover Entidade
+## Funcionalidades por Menu
 
-Ao editar uma Entidade deve fornecer este menu:
+### Menu Gerenciar Cliente/Motorista/Produto
+Cada menu deve conter o seguinte submenu:
+- **Listar Entidades**
+- **Cadastrar Entidade**
+- **Editar Entidade**
+- **Remover Entidade**
 
-Buscar Entidade por ID
-Buscar entidade por Nome 
+#### Edição de Entidades
+- Apresentar as opções:
+  - **Buscar Entidade por ID**
+  - **Buscar Entidade por Nome**
+- Exibir o cadastro da primeira ocorrência encontrada ou uma mensagem de erro caso não encontre nenhuma entidade.
+- A edição de uma entidade deve ser idêntica ao cadastro, sempre sobrescrevendo as informações da entidade.
 
-Em seguida a aplicação deve exibir o cadastro da primeira ocorrência da busca, ou uma mensagem de erro caso não encontre nenhuma entidade.
+---
 
+### Menu Gerenciar Viagens
+Este menu deve conter as seguintes opções:
+- **Iniciar Viagem (Cadastrar uma viagem)**
+- **Finalizar Viagem (Editar uma viagem com status Finalizada)**
 
-A edição de uma entidade deve ser idêntica a o cadastro. Sempre sobrescrevendo as informações da entidade.
+#### Regras para Operações
+- Ambas as operações devem exibir a lista de viagens e solicitar o **ID** ou a **Descrição** da viagem para proceder com a operação.
 
+---
 
-O menu Gerenciar Viagem deve conter as seguintes opções:
+## Estrutura das Entidades
 
-Iniciar Viagem (Cadastrar uma viagem)
-Finalizar Viagem (Editar uma viagem com status Finalizada)
+### Cliente
+- **ID** (gerenciado pelo sistema)
+- **Nome**
+- **CPF**
+- **Cidade**
 
-Ambas as operações Iniciar e Finalizar Viagem devem exibir a lista de viagens e solicitar o ID ou Descrição da viagem para proceder com a operação.
+### Motorista
+- **ID** (gerenciado pelo sistema)
+- **Nome**
+- **CPF**
+- **CNH**
+- **Cidade**
 
+### Produto
+- **ID** (gerenciado pelo sistema)
+- **Nome**
+- **Quantidade**
 
-Atributos obrigatórios de cada entidade (ID não deve ser preenchido pelo usuário, o próprio sistema deve fazer essa gestão).
+### Viagem
+- **Descrição**
+- **Cidade Origem**
+- **Cidade Destino**
+- **Lista de Produtos**
+- **Motorista**
+- **Cliente**
+- **Status** [Iniciada, Finalizada]
 
+---
 
-Cliente:
+## Regras de Negócio
 
-ID
-Nome
-CPF
-Cidade
+1. Para **iniciar uma viagem**, o usuário deve informar:
+   - Uma **descrição**
+   - Um **motorista**
+   - Um **cliente**
+   - **Ao menos um produto**
 
-Motorista
+2. Um **motorista** só pode assumir uma viagem por vez.
+   - Não é permitido iniciar uma nova viagem para um motorista que já esteja em uma viagem com status "Iniciada".
 
-ID
-Nome
-CPF
-CNH
-Cidade
+---
 
-Produto
-
-ID
-Nome
-Quantidade
-
-Viagem
-
-Descrição
-Cidade Origem
-Cidade Destino
-Lista de Produtos
-Motorista
-Cliente
-Status [Iniciada, Finalizada]
-
-
-Regras de negócio do sistema
-
-Para iniciar uma viagem o usuário deve informar uma descrição, um Motorista, um Cliente e ao menos um Produto.
-Um motorista só pode assumir uma viagem por vez, portanto não é permitido iniciar uma Viagem de um Motorista que já esteja em uma Viagem com status Iniciada
-
-
-Enviar a relação de alunos por grupo para o email: angelocavallet@unochapeco.edu.br com o assunto “Grupo de trabalho final AEP II”
+## Entrega
+Enviar a relação de alunos por grupo para o email: **angelocavallet@unochapeco.edu.br** com o assunto:  
+**“Grupo de trabalho final AEP II”**
